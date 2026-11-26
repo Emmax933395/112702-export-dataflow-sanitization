@@ -1,0 +1,40 @@
+[
+  {
+    "id": "alias-M",
+    "fragment": "shared-v1",
+    "output": "section_ref",
+    "from": [
+      "worker_ref"
+    ],
+    "transform": "rename"
+  },
+  {
+    "id": "ext-1",
+    "channel": "village",
+    "uses": [
+      "shared-v1"
+    ],
+    "template": "ext-r1"
+  },
+  {
+    "id": "int-1",
+    "channel": "finance",
+    "uses": [
+      "shared-v1"
+    ],
+    "template": "int-r1"
+  },
+  {
+    "id": "ext-2",
+    "channel": "village",
+    "uses": [
+      "shared-v2"
+    ],
+    "template": "ext-r2",
+    "transform": "group-summary",
+    "group_counts": [
+      4,
+      12
+    ]
+  }
+]

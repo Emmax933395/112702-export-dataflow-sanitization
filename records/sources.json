@@ -1,0 +1,25 @@
+[
+  {
+    "id": "field-p",
+    "field": "worker_ref",
+    "classification": "personal",
+    "approved_receivers": [
+      "finance"
+    ]
+  },
+  {
+    "id": "field-w",
+    "field": "work_count",
+    "classification": "aggregate",
+    "approved_receivers": [
+      "finance",
+      "village"
+    ]
+  },
+  {
+    "id": "approved-scope",
+    "transform": "group-summary",
+    "result_class": "aggregate",
+    "minimum_group": 8
+  }
+]

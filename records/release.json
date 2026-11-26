@@ -1,0 +1,23 @@
+[
+  {
+    "id": "observed-x",
+    "channel": "village",
+    "template": "ext-r1",
+    "state": "active"
+  },
+  {
+    "id": "test-x",
+    "template": "ext-r2",
+    "tested_groups": [
+      12
+    ],
+    "result": "pass"
+  },
+  {
+    "id": "ack-x",
+    "template": "ext-r2",
+    "channel": "village",
+    "state": "staged",
+    "activated": null
+  }
+]
