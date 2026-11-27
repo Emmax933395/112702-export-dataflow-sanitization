@@ -1,4 +1,4 @@
-"""读取独立的本地来源资料。"""
+"""读取独立的本地来源资料，并提供审计入口。"""
 import argparse
 import json
 from pathlib import Path
@@ -38,6 +38,31 @@ def read_page(sources, name, offset, limit):
 
 
 def main():
+    # 审计入口，兼容三种写法：
+    #   python3 records_view.py audit --format text
+    #   python3 records_view.py --audit --format text
+    #   python3 records_view.py --audit=text
+    import sys
+    argv = sys.argv[1:]
+    if argv and argv[0] == "audit":
+        import audit
+        return audit.main(argv[1:])
+    if argv and argv[0].startswith("--audit"):
+        import audit
+        rest = []
+        handled = False
+        for token in argv:
+            if token == "--audit":
+                handled = True
+                continue
+            if token.startswith("--audit="):
+                rest += ["--format", token.split("=", 1)[1]]
+                handled = True
+                continue
+            rest.append(token)
+        if handled:
+            return audit.main(rest)
+
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--records", type=Path, default=Path(__file__).with_name("records"))
     parser.add_argument("--source")
@@ -53,5 +78,18 @@ def main():
     print(json.dumps(result, ensure_ascii=False))
 
 
+# 让 `from records_view import audit_directory, ...` 等审计 API 可用，
+# 同时避免普通读取路径承受额外导入顺序问题。
+def __getattr__(name):
+    if name.startswith("_"):
+        raise AttributeError(name)
+    import audit
+    if name == "audit_main":
+        return audit.main
+    if hasattr(audit, name):
+        return getattr(audit, name)
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
+
+
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())
